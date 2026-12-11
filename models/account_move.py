@@ -2,6 +2,7 @@ from markupsafe import Markup
 
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools.misc import clean_context
 
 
 class AccountMove(models.Model):
@@ -55,7 +56,9 @@ class AccountMove(models.Model):
         origen = self.partner_id.property_stock_customer or self.env.ref("stock.stock_location_customers")
         destino = deposito.lot_stock_id
         tipo = deposito.in_type_id
-        picking = self.env["stock.picking"].create({
+        # La pantalla de la NC trae default_move_type='out_refund' en el contexto; en stock.picking
+        # move_type es otro campo (entrega directa/de una vez) y el create falla con ese valor.
+        picking = self.env["stock.picking"].with_context(clean_context(self.env.context)).create({
             "picking_type_id": tipo.id,
             "partner_id": self.partner_id.id,
             "origin": self.name,

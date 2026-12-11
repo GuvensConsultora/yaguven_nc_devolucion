@@ -1,6 +1,6 @@
 {
     "name": "Yagüven — Devolución de mercadería desde la nota de crédito",
-    "version": "20.0.1.0.0",
+    "version": "20.0.1.0.1",
     "category": "Accounting",
     "summary": "Botón «Devolver mercadería» en la nota de crédito: crea la recepción en el depósito de la sucursal.",
     "description": """
