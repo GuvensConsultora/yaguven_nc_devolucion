@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_move_form_nc_devolucion" model="ir.ui.view">
+        <field name="name">account.move.form.nc.devolucion</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <field name="yg_puede_devolver" invisible="1"/>
+                <button name="action_yg_devolver_mercaderia" type="object" string="Devolver mercadería"
+                        class="btn-secondary" invisible="not yg_puede_devolver"
+                        confirm="Se crea una recepción en el depósito de la sucursal con los productos de esta nota de crédito. La sucursal la valida cuando recibe la mercadería. ¿Seguimos?"/>
+            </xpath>
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_yg_ver_devolucion" type="object" class="oe_stat_button" icon="fa-truck"
+                        invisible="not yg_devolucion_picking_id">
+                    <field name="yg_devolucion_picking_id" widget="statinfo" string="Devolución"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
